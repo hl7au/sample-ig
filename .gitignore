@@ -27,3 +27,8 @@ Thumbs.db
 # backup files #
 ################
 *.bak
+
+# Shell and batch scripts
+#####################
+*.sh
+*.bat
