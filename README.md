@@ -36,19 +36,40 @@ See the [Confluence setup](https://confluence.hl7.org/spaces/HAFWG/pages/4985429
 
 **3. Build the sample IG**
 
-From the repository directory, download or update the IG Publisher using the supplied script.
+The IG Publisher scripts are not included in this repository. Choose one of the following options:
+
+**Option 1: Keep local copies of the scripts in the IG directory**
+HL7 maintains a separate repository for the standard IG Publisher scripts: [HL7 IG Publisher Scripts](https://github.com/HL7/ig-publisher-scripts). Download the scripts you need and place them in the root directory of your local IG. This repository's .gitignore excludes .sh and .bat files, so your copies stay untracked.
 
 Windows:
-
 `_updatePublisher.bat`
-
 `_genonce.bat`
 
 macOS/Linux:
-
 `./_updatePublisher.sh`
-
 `./_genonce.sh`
+
+**Option 2: Keep one shared copy of the scripts**
+Clone the scripts repository once, next to your IG repositories:
+`git clone https://github.com/HL7/ig-publisher-scripts.git`
+
+Then run the scripts from your IG's root directory, as they build the IG in the current directory.
+
+Windows:
+`cd C:\work\git\sample-ig`
+`..\ig-publisher-scripts\_updatePublisher.bat`
+`..\ig-publisher-scripts\_genonce.bat`
+
+macOS/Linux:
+`cd ~/git/sample-ig`
+`../ig-publisher-scripts/_updatePublisher.sh`
+`../ig-publisher-scripts/_genonce.sh`
+
+When `_updatePublisher` asks whether to update the scripts, answer N. Otherwise it downloads copies into your IG directory. To update the shared scripts, run git pull in the ig-publisher-scripts directory.
+
+**Option 3: Run the IG Publisher without scripts**
+The scripts are a convenience and are not required to build an IG. Download publisher.jar from the official [IG Publisher releases page](https://github.com/HL7/fhir-ig-publisher/releases), save it in an input-cache folder in your IG's root directory (create the folder if needed), then run:
+`java -jar input-cache/publisher.jar -ig`
 
 The first build may take several minutes while the Publisher downloads the required packages and dependencies.
 
